@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A2 Class Test Grading System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            border: 1px solid #ccd6e0;
+            border-radius: 8px;
+            padding: 40px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 20px;
+            color: #1a3c5e;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #1a3c5e;
+            padding-bottom: 10px;
+        }
+
+        img {
+            display: block;
+            margin: 0 auto 20px auto;
+            max-width: 200px;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 15px;
+            border: 1px solid #aac0d4;
+            border-radius: 5px;
+            box-sizing: border-box;
+            margin-bottom: 16px;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #1a3c5e;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            font-size: 15px;
+            background-color: #1a3c5e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #245580;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a3c5e;
+        }
+    </style>
+</head>
+<body>
+
+
+
+    <div class="container">
+        <h1>A2 Grading System</h1>
+
+
+        <input type="text" placeholder="Enter marks (0 - 100)">
+        <button onclick="getGrade">Get Grade</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function getGrade() {
+
+            var marks = Number(document.getElementById("marks"));
+
+            var grades = ["A+", "A", "B", "C", "D", "E, "F", "Invalid"];
+            var grade;
+
+            switch (true) {
+
+
+                case (marks <= 100 & marks > 90): grade = grades[1]; break;
+                case (marks < 	90 & marks > 80): grade = grades[1]; break;
+                case (marks <= 80  & marks > 70): grade = grades[2]; break;
+                case (marks <= 70  & marks > 60): grade = grades[3]; break;
+                case (marks <= 60  & marks > 50): grade = grades[4]; break;
+                case (marks <= 50  & marks > 40): grade = grades[5]; break;
+                case (marks <= 40  & marks >  0): grade = grades[6]; break;
+                case (marks = ""):grade = grades[7]; break;
+                default:grade = grades[7]; break;
+            }
+
+
+
+            document.getElementById("result").innerText = "Grade: " + grades;
+        }
+    </script>
+
+</body>
+</html>
